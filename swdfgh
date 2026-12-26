@@ -1,0 +1,1056 @@
+```html
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ника Дядюрко — Продюсер кино и видеопроектов</title>
+    <meta name="description" content="Продюсер кино и видеопроектов. Организация съёмочных экспедиций, скаутинг локаций, подбор декораций и кастинг героев. Фестивальное и документальное кино.">
+    
+    <!-- Google Fonts: Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                    },
+                    colors: {
+                        north: {
+                            50: '#F8FAFC',
+                            100: '#EFF4F9',
+                            200: '#DDE6F0',
+                            300: '#B8CDE0',
+                            600: '#3B6998',
+                            800: '#1E3A5F',
+                            900: '#132640',
+                        },
+                        mustard: {
+                            400: '#DFB354',
+                            500: '#D4A33A',
+                            600: '#B88B2A',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Плавное появление элементов при скролле */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Стили для аккордеона FAQ */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, opacity 0.35s ease;
+            opacity: 0;
+        }
+        .faq-item.open .faq-content {
+            max-height: 400px;
+            opacity: 1;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Анимация модального окна */
+        .modal-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-panel {
+            transform: translateY(16px) scale(0.98);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .modal-backdrop.open .modal-panel {
+            transform: translateY(0) scale(1);
+        }
+    </style>
+</head>
+<body class="bg-north-50 text-slate-800 antialiased selection:bg-north-200 selection:text-north-900">
+
+    <!-- ==================== ШАПКА (STICKY HEADER) ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-north-50/90 backdrop-blur-md border-b border-north-200/70 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between py-3">
+            <!-- Логотип -->
+            <a href="#top" class="flex items-center gap-2.5 group">
+                <span class="w-8 h-8 rounded-full bg-north-800 text-white flex items-center justify-center font-bold text-sm tracking-tight group-hover:bg-north-600 transition-colors">
+                    НД
+                </span>
+                <div class="leading-tight">
+                    <div class="font-bold text-north-800 text-sm sm:text-base tracking-tight">Ника Дядюрко</div>
+                    <div class="text-[11px] text-slate-500 font-medium hidden sm:block">Продюсер кино и видеопроектов</div>
+                </div>
+            </a>
+
+            <!-- Навигация (Desktop) -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+                <a href="#about" class="hover:text-north-800 transition-colors">О себе</a>
+                <a href="#services" class="hover:text-north-800 transition-colors">Услуги</a>
+                <a href="#projects" class="hover:text-north-800 transition-colors">Проекты</a>
+                <a href="#approach" class="hover:text-north-800 transition-colors">Подход</a>
+                <a href="#audience" class="hover:text-north-800 transition-colors">Для кого</a>
+                <a href="#faq" class="hover:text-north-800 transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Кнопка CTA + Бургер -->
+            <div class="flex items-center gap-3">
+                <button type="button" data-open-modal class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-north-800 text-white text-sm font-semibold hover:bg-north-600 transition-all shadow-sm hover:shadow">
+                    Связаться
+                </button>
+                <button type="button" id="mobile-menu-btn" aria-label="Открыть меню" class="lg:hidden p-2 rounded-xl text-north-800 hover:bg-north-100 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Мобильное меню -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-north-200 px-4 pt-2 pb-5 shadow-lg">
+            <nav class="flex flex-col space-y-1 text-base font-medium text-slate-700">
+                <a href="#about" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-north-100 hover:text-north-800">О себе</a>
+                <a href="#services" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-north-100 hover:text-north-800">Услуги</a>
+                <a href="#projects" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-north-100 hover:text-north-800">Проекты</a>
+                <a href="#approach" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-north-100 hover:text-north-800">Подход</a>
+                <a href="#audience" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-north-100 hover:text-north-800">Для кого</a>
+                <a href="#faq" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-north-100 hover:text-north-800">FAQ</a>
+                <a href="#contacts" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-north-100 hover:text-north-800">Контакты</a>
+            </nav>
+            <button type="button" data-open-modal class="mt-4 w-full py-3 rounded-full bg-north-800 text-white font-semibold text-sm hover:bg-north-600 transition-colors">
+                Обсудить проект
+            </button>
+        </div>
+    </header>
+
+    <main id="top">
+
+        <!-- ==================== 1. HERO-СЕКЦИЯ ==================== -->
+        <section id="about" class="pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 overflow-hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Левая колонка: Текст -->
+                    <div class="lg:col-span-7 reveal active">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-north-100 border border-north-200 text-north-800 text-xs sm:text-sm font-medium mb-6">
+                            <span class="w-2 h-2 rounded-full bg-mustard-500"></span>
+                            Фестивальное и документальное кино · Полевое продюсирование · Москва
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-north-800 tracking-tight leading-[1.1] mb-5">
+                            Ника Дядюрко
+                        </h1>
+
+                        <p class="text-xl sm:text-2xl font-medium text-north-600 leading-snug mb-5">
+                            Продюсер кино и видеопроектов. Организую съёмочные экспедиции, нахожу живые локации и настоящих героев.
+                        </p>
+
+                        <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-7 max-w-2xl">
+                            Студентка 5 курса продюсерского факультета ГИТР. Соединяю творческий взгляд с фактами, чёткой логистикой и честной оценкой рисков. Сотрудничаю и за идею, и на коммерческих условиях.
+                        </p>
+
+                        <!-- 3 тега-плашки -->
+                        <div class="flex flex-wrap gap-2.5 mb-8">
+                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-north-200 text-slate-700 text-xs sm:text-sm font-medium shadow-xs">
+                                Экспедиции и поле
+                            </span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-north-200 text-slate-700 text-xs sm:text-sm font-medium shadow-xs">
+                                Скаутинг и кастинг
+                            </span>
+                            <span class="px-3.5 py-1.5 rounded-full bg-white border border-north-200 text-slate-700 text-xs sm:text-sm font-medium shadow-xs">
+                                Фестивальное док. кино
+                            </span>
+                        </div>
+
+                        <!-- Кнопки -->
+                        <div class="flex flex-col sm:flex-row gap-3.5">
+                            <button type="button" data-open-modal class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-north-800 text-white font-semibold text-sm sm:text-base hover:bg-north-600 transition-all shadow-md hover:shadow-lg">
+                                Обсудить проект
+                            </button>
+                            <a href="#projects" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white border border-north-200 text-north-800 font-semibold text-sm sm:text-base hover:bg-north-100 transition-all">
+                                Смотреть проекты
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: Карточка-портрет -->
+                    <div class="lg:col-span-5 reveal active">
+                        <div class="relative bg-north-100 rounded-3xl p-4 sm:p-5 border border-north-200/80 shadow-sm">
+                            <!-- Визуал в духе севера и кино (аккуратный арт-плейсхолдер) -->
+                            <div class="relative aspect-[4/5] rounded-2xl overflow-hidden bg-gradient-to-b from-[#DCE7F2] via-[#BDD0E2] to-[#3B6998] flex flex-col justify-between p-6 text-white">
+                                <!-- Декоративный северный пейзаж (SVG) -->
+                                <svg class="absolute inset-0 w-full h-full object-cover opacity-90" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#DCE7F2"/>
+                                            <stop offset="55%" stop-color="#B8CDE0"/>
+                                            <stop offset="100%" stop-color="#6A8EB0"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect width="400" height="500" fill="url(#skyGrad)"/>
+                                    <!-- Солнце -->
+                                    <circle cx="200" cy="170" r="46" fill="#FDF8E8" opacity="0.85"/>
+                                    <!-- Дальние сопки -->
+                                    <path d="M0 300 Q90 220 180 275 T400 245 L400 500 L0 500 Z" fill="#89A9C5" opacity="0.7"/>
+                                    <!-- Средние горы -->
+                                    <path d="M0 330 L80 270 L170 325 L260 265 L350 315 L400 285 L400 500 L0 500 Z" fill="#4E7599" opacity="0.85"/>
+                                    <!-- Передний план / вода и берег -->
+                                    <path d="M0 375 Q200 355 400 375 L400 500 L0 500 Z" fill="#1E3A5F"/>
+                                    <!-- Силуэт кинокамеры на штативе -->
+                                    <g fill="#132640" opacity="0.9" transform="translate(155, 298) scale(0.85)">
+                                        <rect x="20" y="25" width="48" height="28" rx="4"/>
+                                        <polygon points="68,31 86,23 86,55 68,47"/>
+                                        <circle cx="34" cy="18" r="9"/>
+                                        <circle cx="53" cy="18" r="9"/>
+                                        <line x1="44" y1="53" x2="22" y2="108" stroke="#132640" stroke-width="4" stroke-linecap="round"/>
+                                        <line x1="44" y1="53" x2="66" y2="108" stroke="#132640" stroke-width="4" stroke-linecap="round"/>
+                                        <line x1="44" y1="53" x2="44" y2="112" stroke="#132640" stroke-width="4" stroke-linecap="round"/>
+                                    </g>
+                                </svg>
+
+                                <!-- Верхняя плашка на карточке -->
+                                <div class="relative z-10 flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full bg-white/85 backdrop-blur text-north-800 text-xs font-semibold">
+                                        ГИТР · 5 курс
+                                    </span>
+                                    <span class="px-3 py-1 rounded-full bg-north-900/70 backdrop-blur text-white text-xs font-medium">
+                                        2023—2027
+                                    </span>
+                                </div>
+
+                                <!-- Нижняя подпись на карточке -->
+                                <div class="relative z-10 bg-white/95 backdrop-blur rounded-2xl p-4 text-north-800 shadow-sm">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="w-2 h-2 rounded-full bg-mustard-500"></span>
+                                        <span class="text-xs font-bold uppercase tracking-wider text-north-600">Роль в проекте</span>
+                                    </div>
+                                    <p class="font-semibold text-sm sm:text-base leading-snug">
+                                        Надёжный партнёр на площадке и в поле
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. ЧЕМ Я МОГУ БЫТЬ ПОЛЕЗНА (УСЛУГИ) ==================== -->
+        <section id="services" class="py-16 sm:py-24 bg-white border-y border-north-200/60">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-north-600">Услуги и форматы</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-north-800 tracking-tight mt-2 mb-4">
+                        Чем я могу быть полезна
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        Можно прийти с готовым сценарием или на этапе идеи — помогу выстроить производство и довести замысел до реального фильма.
+                    </p>
+                </div>
+
+                <!-- 3 основные карточки -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                    <!-- 01 -->
+                    <div class="reveal bg-north-100/70 rounded-3xl p-7 border border-north-200/80 hover:border-north-300 transition-all flex flex-col">
+                        <div class="text-mustard-600 font-extrabold text-sm tracking-wider mb-4">01</div>
+                        <h3 class="text-xl font-bold text-north-800 mb-3 leading-snug">
+                            Организация съёмок и экспедиций
+                        </h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed flex-grow">
+                            Подготовка съёмочного процесса, скаутинг и поиск локаций, подбор и координация декораций, поиск и первичный отбор героев, решение задач на площадке и в поле.
+                        </p>
+                    </div>
+
+                    <!-- 02 -->
+                    <div class="reveal bg-north-100/70 rounded-3xl p-7 border border-north-200/80 hover:border-north-300 transition-all flex flex-col">
+                        <div class="text-mustard-600 font-extrabold text-sm tracking-wider mb-4">02</div>
+                        <h3 class="text-xl font-bold text-north-800 mb-3 leading-snug">
+                            Продюсерская разработка
+                        </h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed flex-grow">
+                            Помогаю придумать и выстроить концепцию фильма или видеопроекта, рассчитать логистику, бюджет и честно оценить возможные риски до старта съёмок.
+                        </p>
+                    </div>
+
+                    <!-- 03 -->
+                    <div class="reveal bg-north-100/70 rounded-3xl p-7 border border-north-200/80 hover:border-north-300 transition-all flex flex-col">
+                        <div class="text-mustard-600 font-extrabold text-sm tracking-wider mb-4">03</div>
+                        <h3 class="text-xl font-bold text-north-800 mb-3 leading-snug">
+                            Материалы для презентации
+                        </h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed flex-grow">
+                            Собираю описание, визуальный стиль и презентацию (питч-дек), с которыми проект можно уверенно показывать партнёрам, фондам и фестивалям.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Плашка-баннер -->
+                <div class="reveal rounded-3xl bg-north-800 text-white p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">
+                    <div class="max-w-2xl">
+                        <div class="inline-flex items-center gap-2 text-mustard-400 text-xs font-bold uppercase tracking-wider mb-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-mustard-400"></span>
+                            Первый шаг
+                        </div>
+                        <p class="text-base sm:text-lg font-medium leading-relaxed text-north-50">
+                            В Telegram или по почте можно бесплатно обсудить ваш проект — отвечу на вопросы и предложу, с чего начать.
+                        </p>
+                    </div>
+                    <button type="button" data-open-modal class="shrink-0 inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-mustard-500 text-north-900 font-bold text-sm hover:bg-mustard-400 transition-colors">
+                        Обсудить проект
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. ПРОЕКТЫ И ФИЛЬМОГРАФИЯ ==================== -->
+        <section id="projects" class="py-16 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-north-600">Портфолио</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-north-800 tracking-tight mt-2 mb-4">
+                        Проекты и фильмография
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg">
+                        Документальные экспедиции, игровое кино и репортажи из сложных и нетипичных локаций.
+                    </p>
+                </div>
+
+                <!-- 3 главных кейса -->
+                <div class="space-y-6 mb-16">
+                    
+                    <!-- Проект 01 -->
+                    <article class="reveal bg-white rounded-3xl border border-north-200 overflow-hidden shadow-xs hover:shadow-md transition-all">
+                        <div class="grid grid-cols-1 lg:grid-cols-12">
+                            <div class="lg:col-span-4 bg-gradient-to-br from-[#2B4F75] to-[#132640] p-7 text-white flex flex-col justify-between min-h-[220px]">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold tracking-widest uppercase text-mustard-400">Проект 01</span>
+                                    <span class="text-xs px-2.5 py-1 rounded-full bg-white/15">2026</span>
+                                </div>
+                                <div>
+                                    <div class="text-xs uppercase tracking-wider text-north-200 mb-1">Репортаж · Мурманская область</div>
+                                    <h3 class="text-2xl font-extrabold leading-tight">Город пустых окон</h3>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-8 p-7 sm:p-8 flex flex-col justify-between">
+                                <div>
+                                    <p class="text-slate-700 text-base sm:text-lg leading-relaxed mb-4">
+                                        О жизни людей в Лиинахамари — небольшом вымирающем посёлке недалеко от границы с Норвегией.
+                                    </p>
+                                    <div class="mb-4">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-north-600 block mb-2">Что было сделано</span>
+                                        <ul class="space-y-1.5 text-sm sm:text-base text-slate-600">
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-mustard-500 mt-1">•</span>
+                                                Организована экспедиция в Мурманскую область.
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-mustard-500 mt-1">•</span>
+                                                Съёмки прошли в сложных северных условиях.
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-mustard-500 mt-1">•</span>
+                                                Снят репортаж о посёлке и его жителях.
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="pt-4 border-t border-north-100 flex flex-wrap items-center justify-between gap-2 text-sm">
+                                    <span class="font-semibold text-north-800">Моя роль: <span class="font-normal text-slate-600">Продюсер (подготовка и организация съёмочной экспедиции)</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Проект 02 -->
+                    <article class="reveal bg-white rounded-3xl border border-north-200 overflow-hidden shadow-xs hover:shadow-md transition-all">
+                        <div class="grid grid-cols-1 lg:grid-cols-12">
+                            <div class="lg:col-span-4 bg-gradient-to-br from-[#3B6998] to-[#1E3A5F] p-7 text-white flex flex-col justify-between min-h-[220px]">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold tracking-widest uppercase text-mustard-400">Проект 02</span>
+                                    <span class="text-xs px-2.5 py-1 rounded-full bg-white/15">2026</span>
+                                </div>
+                                <div>
+                                    <div class="text-xs uppercase tracking-wider text-north-200 mb-1">Короткометражный док. фильм</div>
+                                    <h3 class="text-2xl font-extrabold leading-tight">«Роща»</h3>
+                                    <div class="text-sm text-north-200 font-medium mt-0.5">The Sacred Grove</div>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-8 p-7 sm:p-8 flex flex-col justify-between">
+                                <div>
+                                    <p class="text-slate-700 text-base sm:text-lg leading-relaxed mb-5">
+                                        О последних язычниках Европы и традиционной марийской религии.
+                                    </p>
+                                    <div class="mb-5">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-north-600 block mb-2.5">Фестивальные награды и отборы</span>
+                                        <div class="flex flex-wrap gap-2">
+                                            <span class="px-3 py-1.5 rounded-xl bg-north-100 text-north-800 text-xs font-medium">
+                                                🏆 Лучший звуковой дизайн — Global Cultural Film Festival (США)
+                                            </span>
+                                            <span class="px-3 py-1.5 rounded-xl bg-north-100 text-north-800 text-xs font-medium">
+                                                🏆 Лучший студенческий док. фильм — Bars International Film Festival
+                                            </span>
+                                            <span class="px-3 py-1.5 rounded-xl bg-north-100 text-north-800 text-xs font-medium">
+                                                🏆 Лучший режиссёр док. фильма — White Bird Film Festival
+                                            </span>
+                                            <span class="px-3 py-1.5 rounded-xl bg-north-100 text-north-800 text-xs font-medium">
+                                                🏆 Лучший фольклорный док. фильм — MosDocFest (Москва)
+                                            </span>
+                                            <span class="px-3 py-1.5 rounded-xl bg-north-100 text-north-800 text-xs font-medium">
+                                                🏆 Лучшая операторская работа — «Зилант»
+                                            </span>
+                                            <span class="px-3 py-1.5 rounded-xl bg-north-100 text-north-800 text-xs font-medium">
+                                                Шорт-лист — Ural Shorts (Нижний Тагил)
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="pt-4 border-t border-north-100 text-sm">
+                                    <span class="font-semibold text-north-800">Моя роль: <span class="font-normal text-slate-600">Сопродюсер (организация экспедиции и графика фильма)</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Проект 03 -->
+                    <article class="reveal bg-white rounded-3xl border border-north-200 overflow-hidden shadow-xs hover:shadow-md transition-all">
+                        <div class="grid grid-cols-1 lg:grid-cols-12">
+                            <div class="lg:col-span-4 bg-gradient-to-br from-[#1E3A5F] to-[#0E1E33] p-7 text-white flex flex-col justify-between min-h-[220px]">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold tracking-widest uppercase text-mustard-400">Проект 03</span>
+                                    <span class="text-xs px-2.5 py-1 rounded-full bg-white/15">2025</span>
+                                </div>
+                                <div>
+                                    <div class="text-xs uppercase tracking-wider text-north-200 mb-1">Короткометражный игровой фильм</div>
+                                    <h3 class="text-2xl font-extrabold leading-tight">Тот самый мир без грёз</h3>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-8 p-7 sm:p-8 flex flex-col justify-between">
+                                <div>
+                                    <p class="text-slate-700 text-base sm:text-lg leading-relaxed mb-4">
+                                        О системе и о тех, кто против неё борется.
+                                    </p>
+                                    <div class="mb-4">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-north-600 block mb-2">Что было сделано</span>
+                                        <ul class="space-y-1.5 text-sm sm:text-base text-slate-600">
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-mustard-500 mt-1">•</span>
+                                                Полностью организованы съёмки проекта.
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-mustard-500 mt-1">•</span>
+                                                Проведён поиск финансирования и ресурсов.
+                                            </li>
+                                            <li class="flex items-start gap-2">
+                                                <span class="text-mustard-500 mt-1">•</span>
+                                                Участие в творческой разработке концепции.
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="pt-4 border-t border-north-100 text-sm">
+                                    <span class="font-semibold text-north-800">Моя роль: <span class="font-normal text-slate-600">Продюсер</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Полная фильмография (Таблица) -->
+                <div class="reveal bg-north-100/70 rounded-3xl p-6 sm:p-8 border border-north-200/80">
+                    <h3 class="text-xl sm:text-2xl font-bold text-north-800 mb-6">Полная фильмография</h3>
+                    <div class="divide-y divide-north-200/80">
+                        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline text-sm sm:text-base">
+                            <span class="sm:col-span-2 font-bold text-north-600">2027</span>
+                            <span class="sm:col-span-5 font-semibold text-north-800">«Стук топора»</span>
+                            <span class="sm:col-span-3 text-slate-600">Короткометражный док. фильм</span>
+                            <span class="sm:col-span-2 sm:text-right font-medium text-slate-500">Сопродюсер</span>
+                        </div>
+                        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline text-sm sm:text-base">
+                            <span class="sm:col-span-2 font-bold text-north-600">2027</span>
+                            <span class="sm:col-span-5 font-semibold text-north-800">«Масловка»</span>
+                            <span class="sm:col-span-3 text-slate-600">Короткометражный док. фильм</span>
+                            <span class="sm:col-span-2 sm:text-right font-medium text-slate-500">Продюсер</span>
+                        </div>
+                        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline text-sm sm:text-base">
+                            <span class="sm:col-span-2 font-bold text-north-600">2026</span>
+                            <span class="sm:col-span-5 font-semibold text-north-800">«Роща»</span>
+                            <span class="sm:col-span-3 text-slate-600">Короткометражный док. фильм</span>
+                            <span class="sm:col-span-2 sm:text-right font-medium text-slate-500">Сопродюсер</span>
+                        </div>
+                        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline text-sm sm:text-base">
+                            <span class="sm:col-span-2 font-bold text-north-600">2026</span>
+                            <span class="sm:col-span-5 font-semibold text-north-800">«Город пустых окон»</span>
+                            <span class="sm:col-span-3 text-slate-600">Репортаж</span>
+                            <span class="sm:col-span-2 sm:text-right font-medium text-slate-500">Продюсер</span>
+                        </div>
+                        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline text-sm sm:text-base">
+                            <span class="sm:col-span-2 font-bold text-north-600">2025</span>
+                            <span class="sm:col-span-5 font-semibold text-north-800">«Тот самый мир без грёз»</span>
+                            <span class="sm:col-span-3 text-slate-600">Короткометражный игровой фильм</span>
+                            <span class="sm:col-span-2 sm:text-right font-medium text-slate-500">Продюсер</span>
+                        </div>
+                        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline text-sm sm:text-base">
+                            <span class="sm:col-span-2 font-bold text-north-600">2025</span>
+                            <span class="sm:col-span-5 font-semibold text-north-800">«Город по пути из бессонницы»</span>
+                            <span class="sm:col-span-3 text-slate-600">Короткометражный игровой фильм</span>
+                            <span class="sm:col-span-2 sm:text-right font-medium text-slate-500">Продюсер</span>
+                        </div>
+                        <div class="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline text-sm sm:text-base">
+                            <span class="sm:col-span-2 font-bold text-north-600">2023</span>
+                            <span class="sm:col-span-5 font-semibold text-north-800">«Особняк для голубей»</span>
+                            <span class="sm:col-span-3 text-slate-600">Репортаж</span>
+                            <span class="sm:col-span-2 sm:text-right font-medium text-slate-500">Продюсер</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. МОЙ ПОДХОД К РАБОТЕ ==================== -->
+        <section id="approach" class="py-16 sm:py-24 bg-white border-y border-north-200/60">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-north-600">Принципы</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-north-800 tracking-tight mt-2">
+                        Мой подход к работе
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                    <div class="reveal bg-north-50 rounded-3xl p-6 border border-north-200/80">
+                        <div class="text-2xl font-extrabold text-north-300 mb-3">01</div>
+                        <h3 class="text-lg font-bold text-north-800 mb-2">Ответственность</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Довожу начатое до результата и держу слово перед командой.
+                        </p>
+                    </div>
+                    <div class="reveal bg-north-50 rounded-3xl p-6 border border-north-200/80">
+                        <div class="text-2xl font-extrabold text-north-300 mb-3">02</div>
+                        <h3 class="text-lg font-bold text-north-800 mb-2">Творческий взгляд</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Ищу живые решения и помогаю идее обрести форму.
+                        </p>
+                    </div>
+                    <div class="reveal bg-north-50 rounded-3xl p-6 border border-north-200/80">
+                        <div class="text-2xl font-extrabold text-north-300 mb-3">03</div>
+                        <h3 class="text-lg font-bold text-north-800 mb-2">Внимательность</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Слежу за деталями, от которых зависит съёмочный день.
+                        </p>
+                    </div>
+                    <div class="reveal bg-north-50 rounded-3xl p-6 border border-north-200/80">
+                        <div class="text-2xl font-extrabold text-north-300 mb-3">04</div>
+                        <h3 class="text-lg font-bold text-north-800 mb-2">Критическое мышление</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Опираюсь на факты и логистику, честно оцениваю риски.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 5. ПРИНЦИПЫ И РАМКИ (две контрастные колонки) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+                    <!-- За что выступаю -->
+                    <div class="rounded-3xl bg-north-100 p-7 sm:p-8 border border-north-200">
+                        <div class="inline-flex items-center gap-2 text-north-800 font-bold text-lg mb-5">
+                            <span class="w-7 h-7 rounded-full bg-north-800 text-white flex items-center justify-center text-xs">✓</span>
+                            За что я выступаю
+                        </div>
+                        <ul class="space-y-3 text-sm sm:text-base text-slate-700">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-north-600 font-bold">·</span>
+                                Честная роль продюсера в команде
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-north-600 font-bold">·</span>
+                                Опора на факты и реальную логистику
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-north-600 font-bold">·</span>
+                                Уважение к героям, их историям и локациям
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-north-600 font-bold">·</span>
+                                Работа в поле и в сложных экспедициях
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-north-600 font-bold">·</span>
+                                Открытость и к фестивальному кино, и к коммерческим проектам
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Чего не будет -->
+                    <div class="rounded-3xl bg-slate-50 p-7 sm:p-8 border border-slate-200">
+                        <div class="inline-flex items-center gap-2 text-slate-700 font-bold text-lg mb-5">
+                            <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs">✕</span>
+                            Чего не будет
+                        </div>
+                        <ul class="space-y-3 text-sm sm:text-base text-slate-600">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-slate-400 font-bold">·</span>
+                                Пластикового глянца и надуманной картинки
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-slate-400 font-bold">·</span>
+                                Пустых обещаний без расчёта рисков
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-slate-400 font-bold">·</span>
+                                Неуважительного отношения к героям и съёмочной группе
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. ДЛЯ КОГО Я МОГУ БЫТЬ ПОЛЕЗНА ==================== -->
+        <section id="audience" class="py-16 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-north-600">Форматы сотрудничества</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-north-800 tracking-tight mt-2">
+                        Для кого я могу быть полезна
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="reveal bg-white rounded-3xl p-6 border border-north-200/80 shadow-xs">
+                        <span class="text-xs font-bold text-mustard-600">01</span>
+                        <h3 class="text-lg font-bold text-north-800 mt-1 mb-2">Кинокомпании и продюсерские центры</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Для команд, которым нужен надёжный человек на подготовке, организации и сопровождении съёмок.</p>
+                    </div>
+                    <div class="reveal bg-white rounded-3xl p-6 border border-north-200/80 shadow-xs">
+                        <span class="text-xs font-bold text-mustard-600">02</span>
+                        <h3 class="text-lg font-bold text-north-800 mt-1 mb-2">Независимые продюсеры</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Для тех, кому пригодятся ещё одни руки: в координации группы и решении производственных задач.</p>
+                    </div>
+                    <div class="reveal bg-white rounded-3xl p-6 border border-north-200/80 shadow-xs">
+                        <span class="text-xs font-bold text-mustard-600">03</span>
+                        <h3 class="text-lg font-bold text-north-800 mt-1 mb-2">Режиссёры и авторы кино</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Для тех, кто ищет единомышленника, чтобы довести замысел до реального фильма.</p>
+                    </div>
+                    <div class="reveal bg-white rounded-3xl p-6 border border-north-200/80 shadow-xs">
+                        <span class="text-xs font-bold text-mustard-600">04</span>
+                        <h3 class="text-lg font-bold text-north-800 mt-1 mb-2">Креативные студии и видеопродакшены</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Для команд, которые снимают рекламу, документальные и другие медиапроекты.</p>
+                    </div>
+                    <div class="reveal bg-white rounded-3xl p-6 border border-north-200/80 shadow-xs">
+                        <span class="text-xs font-bold text-mustard-600">05</span>
+                        <h3 class="text-lg font-bold text-north-800 mt-1 mb-2">Телепроекты и стриминги</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Для продюсерских групп, которым нужна помощь с административной и организационной работой.</p>
+                    </div>
+                    <div class="reveal bg-white rounded-3xl p-6 border border-north-200/80 shadow-xs">
+                        <span class="text-xs font-bold text-mustard-600">06</span>
+                        <h3 class="text-lg font-bold text-north-800 mt-1 mb-2">Начинающие кинематографисты</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">Для режиссёров и сценаристов, которым нужна поддержка в разработке, презентации и съёмках проекта.</p>
+                    </div>
+                    <div class="reveal bg-north-100 rounded-3xl p-6 border border-north-200 sm:col-span-2 lg:col-span-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold text-mustard-600">07</span>
+                            <h3 class="text-lg font-bold text-north-800 mt-1 mb-1">Партнёры и инвесторы</h3>
+                            <p class="text-sm text-slate-600 max-w-2xl">Для людей и компаний, готовых вместе развивать и запускать новые кино- и медиапроекты.</p>
+                        </div>
+                        <button type="button" data-open-modal class="shrink-0 px-5 py-2.5 rounded-full bg-north-800 text-white text-sm font-semibold hover:bg-north-600 transition-colors">
+                            Предложить проект
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. МОЙ ПУТЬ И ЦЕЛИ (ТАЙМЛАЙН) ==================== -->
+        <section class="py-16 sm:py-24 bg-white border-y border-north-200/60">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-north-600">История и развитие</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-north-800 tracking-tight mt-2">
+                        Мой путь и цели
+                    </h2>
+                </div>
+
+                <div class="space-y-6 relative before:absolute before:left-[15px] sm:before:left-[23px] before:top-2 before:bottom-2 before:w-0.5 before:bg-north-200">
+                    <!-- Этап 1 -->
+                    <div class="reveal relative pl-10 sm:pl-14">
+                        <span class="absolute left-2 sm:left-4 top-2 w-3.5 h-3.5 rounded-full bg-north-300 ring-4 ring-white"></span>
+                        <div class="text-xs font-bold uppercase tracking-wider text-north-600 mb-1">Прошлое · 2020–2022</div>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            Хотела поступать на дизайнера в Строгановку, но благодаря дяде, продюсеру на канале «Матч», заинтересовалась профессией продюсера.
+                        </p>
+                    </div>
+
+                    <!-- Этап 2 -->
+                    <div class="reveal relative pl-10 sm:pl-14">
+                        <span class="absolute left-2 sm:left-4 top-2 w-3.5 h-3.5 rounded-full bg-mustard-500 ring-4 ring-white"></span>
+                        <div class="text-xs font-bold uppercase tracking-wider text-mustard-600 mb-1">Сейчас · Декабрь 2026</div>
+                        <p class="text-north-800 font-medium text-sm sm:text-base leading-relaxed">
+                            Студентка 5 курса ГИТР. Снимаю диплом («Масловка») и помогаю подруге с её дипломом («Стук топора»).
+                        </p>
+                    </div>
+
+                    <!-- Этап 3 -->
+                    <div class="reveal relative pl-10 sm:pl-14">
+                        <span class="absolute left-2 sm:left-4 top-2 w-3.5 h-3.5 rounded-full bg-north-600 ring-4 ring-white"></span>
+                        <div class="text-xs font-bold uppercase tracking-wider text-north-600 mb-1">3 месяца · Декабрь — март 2027</div>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            Завершить дипломные фильмы, сдать госэкзамены и получить диплом.
+                        </p>
+                    </div>
+
+                    <!-- Этап 4 -->
+                    <div class="reveal relative pl-10 sm:pl-14">
+                        <span class="absolute left-2 sm:left-4 top-2 w-3.5 h-3.5 rounded-full bg-north-600 ring-4 ring-white"></span>
+                        <div class="text-xs font-bold uppercase tracking-wider text-north-600 mb-1">6 месяцев — 1 год · 2027</div>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            Найти баланс между фестивальным кино и коммерческой опорой. Стабильный поток проектов в полевом продюсировании.
+                        </p>
+                    </div>
+
+                    <!-- Этап 5 -->
+                    <div class="reveal relative pl-10 sm:pl-14">
+                        <span class="absolute left-2 sm:left-4 top-2 w-3.5 h-3.5 rounded-full bg-north-800 ring-4 ring-white"></span>
+                        <div class="text-xs font-bold uppercase tracking-wider text-north-800 mb-1">5 лет · 2031</div>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            Стабильная, приносящая удовольствие работа и постоянное развитие в индустрии.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. ЧАСТЫЕ ВОПРОСЫ (FAQ) ==================== -->
+        <section id="faq" class="py-16 sm:py-24">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 reveal">
+                    <span class="text-xs font-bold uppercase tracking-widest text-north-600">FAQ</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-north-800 tracking-tight mt-2">
+                        Частые вопросы
+                    </h2>
+                </div>
+
+                <div class="space-y-3 reveal" id="faq-list">
+                    <!-- Вопрос 1 -->
+                    <div class="faq-item bg-white rounded-2xl border border-north-200 overflow-hidden">
+                        <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-north-800 hover:text-north-600 transition-colors">
+                            <span>Вы работаете только на коммерческих проектах или за идею тоже?</span>
+                            <span class="faq-icon text-2xl font-light text-north-600 transition-transform duration-300 leading-none">+</span>
+                        </button>
+                        <div class="faq-content px-6">
+                            <p class="pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                                Я открыта к обоим форматам. Готова участвовать в сильных некоммерческих, фестивальных и студенческих проектах за идею и опыт, а также работаю на коммерческих условиях в продакшне и рекламе.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 2 -->
+                    <div class="faq-item bg-white rounded-2xl border border-north-200 overflow-hidden">
+                        <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-north-800 hover:text-north-600 transition-colors">
+                            <span>В каких регионах возможны экспедиции?</span>
+                            <span class="faq-icon text-2xl font-light text-north-600 transition-transform duration-300 leading-none">+</span>
+                        </button>
+                        <div class="faq-content px-6">
+                            <p class="pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                                Базируюсь в Москве, но с радостью выезжаю в экспедиции по всей России — в том числе в удалённые и сложные локации (уже есть опыт организации съёмок в Мурманской области и Марий Эл).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 3 -->
+                    <div class="faq-item bg-white rounded-2xl border border-north-200 overflow-hidden">
+                        <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-north-800 hover:text-north-600 transition-colors">
+                            <span>Какие задачи вы закрываете на проекте?</span>
+                            <span class="faq-icon text-2xl font-light text-north-600 transition-transform duration-300 leading-none">+</span>
+                        </button>
+                        <div class="faq-content px-6">
+                            <p class="pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                                Организация съёмочных экспедиций, скаутинг и поиск локаций, подбор и координация декораций, поиск и первичный отбор героев, полевое продюсирование, а также продюсерская разработка и сборка презентаций.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 4 -->
+                    <div class="faq-item bg-white rounded-2xl border border-north-200 overflow-hidden">
+                        <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-north-800 hover:text-north-600 transition-colors">
+                            <span>Чем вы отличаетесь от линейного продюсера или администратора?</span>
+                            <span class="faq-icon text-2xl font-light text-north-600 transition-transform duration-300 leading-none">+</span>
+                        </button>
+                        <div class="faq-content px-6">
+                            <p class="pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                                Я не только решаю логистические и организационные задачи на площадке, но и глубоко погружаюсь в смысл фильма: работаю с героями, атмосферой локаций и творческой разработкой, опираясь на факты и критическое мышление.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Вопрос 5 -->
+                    <div class="faq-item bg-white rounded-2xl border border-north-200 overflow-hidden">
+                        <button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-north-800 hover:text-north-600 transition-colors">
+                            <span>Как начать сотрудничество?</span>
+                            <span class="faq-icon text-2xl font-light text-north-600 transition-transform duration-300 leading-none">+</span>
+                        </button>
+                        <div class="faq-content px-6">
+                            <p class="pb-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                                Напишите мне на почту, позвоните или оставьте заявку через форму на сайте. Коротко расскажите о проекте, сроках и задачах — я отвечу и предложу формат работы.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 9. КОНТАКТЫ И ЗАЯВКА ==================== -->
+        <section id="contacts" class="py-16 sm:py-24 bg-north-100/80 border-t border-north-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                    
+                    <!-- Левая колонка: Прямые контакты -->
+                    <div class="lg:col-span-5 reveal">
+                        <span class="text-xs font-bold uppercase tracking-widest text-north-600">Контакты</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-north-800 tracking-tight mt-2 mb-4">
+                            Открыта к сотрудничеству
+                        </h2>
+                        <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-8">
+                            Готова работать и за идею, и на коммерческих условиях. Буду рада обсудить новые проекты и возможность набраться опыта в вашей команде.
+                        </p>
+
+                        <div class="space-y-4">
+                            <a href="mailto:tsipov7@gmail.com" class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-north-200 hover:border-north-300 transition-colors group">
+                                <div class="w-11 h-11 rounded-xl bg-north-100 text-north-800 flex items-center justify-center shrink-0 group-hover:bg-north-800 group-hover:text-white transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Почта</div>
+                                    <div class="text-base font-bold text-north-800">tsipov7@gmail.com</div>
+                                </div>
+                            </a>
+
+                            <a href="tel:+79162447770" class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-north-200 hover:border-north-300 transition-colors group">
+                                <div class="w-11 h-11 rounded-xl bg-north-100 text-north-800 flex items-center justify-center shrink-0 group-hover:bg-north-800 group-hover:text-white transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Телефон</div>
+                                    <div class="text-base font-bold text-north-800">8 (916) 244-77-70</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: Форма -->
+                    <div class="lg:col-span-7 reveal">
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-north-200 shadow-sm">
+                            <h3 class="text-xl font-bold text-north-800 mb-5">Оставить заявку</h3>
+                            
+                            <form id="contact-form" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Ваше имя *</label>
+                                        <input type="text" required placeholder="Например, Анна" class="w-full px-4 py-3 rounded-xl border border-north-200 bg-north-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-north-600/30 focus:border-north-600 transition">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">Телефон или Telegram *</label>
+                                        <input type="text" required placeholder="+7... или @username" class="w-full px-4 py-3 rounded-xl border border-north-200 bg-north-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-north-600/30 focus:border-north-600 transition">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">Коротко о проекте *</label>
+                                    <textarea required rows="4" placeholder="Расскажите о формате, локациях, сроках и задачах..." class="w-full px-4 py-3 rounded-xl border border-north-200 bg-north-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-north-600/30 focus:border-north-600 transition resize-none"></textarea>
+                                </div>
+
+                                <label class="flex items-start gap-2.5 cursor-pointer text-xs text-slate-500">
+                                    <input type="checkbox" required class="mt-0.5 rounded border-north-300 text-north-800 focus:ring-north-600">
+                                    <span>Соглашаюсь на обработку персональных данных для обратной связи по проекту.</span>
+                                </label>
+
+                                <button type="submit" class="w-full py-3.5 rounded-full bg-north-800 text-white font-semibold text-sm hover:bg-north-600 transition-colors shadow-sm">
+                                    Отправить заявку
+                                </button>
+                            </form>
+
+                            <!-- Состояние успешной отправки -->
+                            <div id="contact-success" class="hidden text-center py-10">
+                                <div class="w-14 h-14 rounded-full bg-green-100 text-green-700 flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                                    ✓
+                                </div>
+                                <h4 class="text-xl font-bold text-north-800 mb-2">Заявка принята!</h4>
+                                <p class="text-slate-600 text-sm sm:text-base">Спасибо, я свяжусь с вами лично в ближайшее время.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== ФУТЕР ==================== -->
+    <footer class="bg-north-900 text-north-200 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+                <div class="font-bold text-white text-base">Ника Дядюрко · Продюсер кино и видеопроектов · Москва</div>
+                <div class="text-xs text-north-300 mt-1">© 2026 Все права защищены</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-5 text-sm">
+                <a href="#about" class="hover:text-white transition-colors">О себе</a>
+                <a href="#services" class="hover:text-white transition-colors">Услуги</a>
+                <a href="#projects" class="hover:text-white transition-colors">Проекты</a>
+                <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+                <a href="mailto:tsipov7@gmail.com" class="text-mustard-400 hover:text-mustard-300 font-semibold transition-colors">tsipov7@gmail.com</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО «ОБСУДИТЬ ПРОЕКТ» ==================== -->
+    <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-north-900/60 backdrop-blur-sm">
+        <div class="modal-panel bg-white rounded-3xl w-full max-w-lg p-6 sm:p-8 shadow-2xl border border-north-200 relative">
+            <button type="button" id="close-modal-btn" aria-label="Закрыть" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-north-100 text-north-800 hover:bg-north-200 flex items-center justify-center transition-colors">
+                ✕
+            </button>
+
+            <h3 class="text-2xl font-extrabold text-north-800 mb-1">Обсудить проект</h3>
+            <p class="text-sm text-slate-500 mb-6">Оставьте контакты — отвечу на вопросы и предложу, с чего начать.</p>
+
+            <form id="modal-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Ваше имя *</label>
+                    <input type="text" required placeholder="Ваше имя" class="w-full px-4 py-2.5 rounded-xl border border-north-200 bg-north-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-north-600/30 focus:border-north-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Телефон или Telegram *</label>
+                    <input type="text" required placeholder="+7... или @username" class="w-full px-4 py-2.5 rounded-xl border border-north-200 bg-north-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-north-600/30 focus:border-north-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Коротко о проекте *</label>
+                    <textarea required rows="3" placeholder="Формат, идея, сроки..." class="w-full px-4 py-2.5 rounded-xl border border-north-200 bg-north-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-north-600/30 focus:border-north-600 resize-none"></textarea>
+                </div>
+                <label class="flex items-start gap-2 cursor-pointer text-xs text-slate-500">
+                    <input type="checkbox" required class="mt-0.5 rounded border-north-300 text-north-800">
+                    <span>Соглашаюсь на обработку персональных данных.</span>
+                </label>
+                <button type="submit" class="w-full py-3 rounded-full bg-north-800 text-white font-semibold text-sm hover:bg-north-600 transition-colors">
+                    Отправить заявку
+                </button>
+            </form>
+
+            <div id="modal-success" class="hidden text-center py-8">
+                <div class="w-12 h-12 rounded-full bg-green-100 text-green-700 flex items-center justify-center mx-auto mb-3 text-xl font-bold">
+                    ✓
+                </div>
+                <h4 class="text-lg font-bold text-north-800 mb-1">Заявка принята!</h4>
+                <p class="text-slate-600 text-sm">Спасибо, я свяжусь с вами лично.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Мобильное меню
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 2. Аккордеон FAQ
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const toggle = item.querySelector('.faq-toggle');
+                toggle.addEventListener('click', () => {
+                    const isOpen = item.classList.contains('open');
+                    faqItems.forEach(other => other.classList.remove('open'));
+                    if (!isOpen) item.classList.add('open');
+                });
+            });
+
+            // 3. Модальное окно
+            const modal = document.getElementById('project-modal');
+            const openModalBtns = document.querySelectorAll('[data-open-modal]');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const modalForm = document.getElementById('modal-form');
+            const modalSuccess = document.getElementById('modal-success');
+
+            function openModal() {
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+                mobileMenu.classList.add('hidden');
+            }
+
+            function closeModal() {
+                modal.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            openModalBtns.forEach(btn => btn.addEventListener('click', openModal));
+            closeModalBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+            });
+
+            // 4. Отправка форм (без alert)
+            function handleFormSubmit(formEl, successEl) {
+                formEl.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    formEl.classList.add('hidden');
+                    successEl.classList.remove('hidden');
+                });
+            }
+
+            handleFormSubmit(document.getElementById('contact-form'), document.getElementById('contact-success'));
+            handleFormSubmit(modalForm, modalSuccess);
+
+            // 5. Анимация появления блоков при скролле
+            const revealEls = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealEls.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
+```
